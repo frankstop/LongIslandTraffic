@@ -1,0 +1,318 @@
+{
+  "D": {
+    "Weekday": 0.7145,
+    "Weekend": 0.2855
+  },
+  "T": {
+    "Morning Rush": 0.1714,
+    "Midday": 0.2446,
+    "Evening Rush": 0.1632,
+    "Night": 0.4207
+  },
+  "W": {
+    "Clear/Cloudy": 0.5924,
+    "Rainy/Stormy": 0.1769,
+    "Snowy/Foggy": 0.2307
+  },
+  "C": {
+    "Weekday": {
+      "Yes": 0.06,
+      "No": 0.94
+    },
+    "Weekend": {
+      "Yes": 0.015,
+      "No": 0.985
+    }
+  },
+  "A": {
+    "Morning Rush": {
+      "Clear/Cloudy": {
+        "Yes": 0.02,
+        "No": 0.98
+      },
+      "Rainy/Stormy": {
+        "Yes": 0.07,
+        "No": 0.93
+      },
+      "Snowy/Foggy": {
+        "Yes": 0.12,
+        "No": 0.88
+      }
+    },
+    "Midday": {
+      "Clear/Cloudy": {
+        "Yes": 0.01,
+        "No": 0.99
+      },
+      "Rainy/Stormy": {
+        "Yes": 0.035,
+        "No": 0.965
+      },
+      "Snowy/Foggy": {
+        "Yes": 0.06,
+        "No": 0.94
+      }
+    },
+    "Evening Rush": {
+      "Clear/Cloudy": {
+        "Yes": 0.02,
+        "No": 0.98
+      },
+      "Rainy/Stormy": {
+        "Yes": 0.07,
+        "No": 0.93
+      },
+      "Snowy/Foggy": {
+        "Yes": 0.12,
+        "No": 0.88
+      }
+    },
+    "Night": {
+      "Clear/Cloudy": {
+        "Yes": 0.0075,
+        "No": 0.9925
+      },
+      "Rainy/Stormy": {
+        "Yes": 0.0263,
+        "No": 0.9738
+      },
+      "Snowy/Foggy": {
+        "Yes": 0.045,
+        "No": 0.955
+      }
+    }
+  },
+  "BD": {
+    "Weekday": {
+      "Morning Rush": {
+        "Low": 0.0332,
+        "Medium": 0.1601,
+        "High": 0.8067
+      },
+      "Midday": {
+        "Low": 0.0034,
+        "Medium": 0.5168,
+        "High": 0.4798
+      },
+      "Evening Rush": {
+        "Low": 0.005,
+        "Medium": 0.4961,
+        "High": 0.4989
+      },
+      "Night": {
+        "Low": 0.7133,
+        "Medium": 0.2867,
+        "High": 0.0
+      }
+    },
+    "Weekend": {
+      "Morning Rush": {
+        "Low": 0.669,
+        "Medium": 0.331,
+        "High": 0.0
+      },
+      "Midday": {
+        "Low": 0.0101,
+        "Medium": 0.9101,
+        "High": 0.0798
+      },
+      "Evening Rush": {
+        "Low": 0.0186,
+        "Medium": 0.9443,
+        "High": 0.0371
+      },
+      "Night": {
+        "Low": 0.7801,
+        "Medium": 0.2199,
+        "High": 0.0
+      }
+    }
+  },
+  "RC": {
+    "No": {
+      "No": {
+        "Full": 0.99,
+        "Reduced": 0.01,
+        "Blocked": 0.0
+      },
+      "Yes": {
+        "Full": 0.02,
+        "Reduced": 0.28,
+        "Blocked": 0.7
+      }
+    },
+    "Yes": {
+      "No": {
+        "Full": 0.05,
+        "Reduced": 0.85,
+        "Blocked": 0.1
+      },
+      "Yes": {
+        "Full": 0.0,
+        "Reduced": 0.15,
+        "Blocked": 0.85
+      }
+    }
+  },
+  "TC": {
+    "Low": {
+      "Full": {
+        "Clear/Cloudy": {
+          "Low": 0.9794,
+          "Medium": 0.0205,
+          "High": 0.0001
+        },
+        "Rainy/Stormy": {
+          "Low": 0.9362,
+          "Medium": 0.0634,
+          "High": 0.0004
+        },
+        "Snowy/Foggy": {
+          "Low": 0.8265,
+          "Medium": 0.1713,
+          "High": 0.0022
+        }
+      },
+      "Reduced": {
+        "Clear/Cloudy": {
+          "Low": 0.7341,
+          "Medium": 0.2612,
+          "High": 0.0047
+        },
+        "Rainy/Stormy": {
+          "Low": 0.4893,
+          "Medium": 0.4927,
+          "High": 0.018
+        },
+        "Snowy/Foggy": {
+          "Low": 0.2555,
+          "Medium": 0.6897,
+          "High": 0.0548
+        }
+      },
+      "Blocked": {
+        "Clear/Cloudy": {
+          "Low": 0.1709,
+          "Medium": 0.7408,
+          "High": 0.0883
+        },
+        "Rainy/Stormy": {
+          "Low": 0.0679,
+          "Medium": 0.7283,
+          "High": 0.2038
+        },
+        "Snowy/Foggy": {
+          "Low": 0.0229,
+          "Medium": 0.5771,
+          "High": 0.4
+        }
+      }
+    },
+    "Medium": {
+      "Full": {
+        "Clear/Cloudy": {
+          "Low": 0.7341,
+          "Medium": 0.2612,
+          "High": 0.0047
+        },
+        "Rainy/Stormy": {
+          "Low": 0.4893,
+          "Medium": 0.4927,
+          "High": 0.018
+        },
+        "Snowy/Foggy": {
+          "Low": 0.2555,
+          "Medium": 0.6897,
+          "High": 0.0548
+        }
+      },
+      "Reduced": {
+        "Clear/Cloudy": {
+          "Low": 0.1709,
+          "Medium": 0.7408,
+          "High": 0.0883
+        },
+        "Rainy/Stormy": {
+          "Low": 0.0679,
+          "Medium": 0.7283,
+          "High": 0.2038
+        },
+        "Snowy/Foggy": {
+          "Low": 0.0229,
+          "Medium": 0.5771,
+          "High": 0.4
+        }
+      },
+      "Blocked": {
+        "Clear/Cloudy": {
+          "Low": 0.0124,
+          "Medium": 0.4675,
+          "High": 0.5201
+        },
+        "Rainy/Stormy": {
+          "Low": 0.0031,
+          "Medium": 0.2502,
+          "High": 0.7467
+        },
+        "Snowy/Foggy": {
+          "Low": 0.0006,
+          "Medium": 0.1059,
+          "High": 0.8935
+        }
+      }
+    },
+    "High": {
+      "Full": {
+        "Clear/Cloudy": {
+          "Low": 0.1709,
+          "Medium": 0.7408,
+          "High": 0.0883
+        },
+        "Rainy/Stormy": {
+          "Low": 0.0679,
+          "Medium": 0.7283,
+          "High": 0.2038
+        },
+        "Snowy/Foggy": {
+          "Low": 0.0229,
+          "Medium": 0.5771,
+          "High": 0.4
+        }
+      },
+      "Reduced": {
+        "Clear/Cloudy": {
+          "Low": 0.0124,
+          "Medium": 0.4675,
+          "High": 0.5201
+        },
+        "Rainy/Stormy": {
+          "Low": 0.0031,
+          "Medium": 0.2502,
+          "High": 0.7467
+        },
+        "Snowy/Foggy": {
+          "Low": 0.0006,
+          "Medium": 0.1059,
+          "High": 0.8935
+        }
+      },
+      "Blocked": {
+        "Clear/Cloudy": {
+          "Low": 0.0003,
+          "Medium": 0.0645,
+          "High": 0.9352
+        },
+        "Rainy/Stormy": {
+          "Low": 0.0,
+          "Medium": 0.0221,
+          "High": 0.9779
+        },
+        "Snowy/Foggy": {
+          "Low": 0.0,
+          "Medium": 0.0069,
+          "High": 0.9931
+        }
+      }
+    }
+  }
+}

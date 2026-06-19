@@ -1,0 +1,10 @@
+{
+  "name": "long-island-traffic-map",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Long Island BBN Traffic Predictor Map",
+  "main": "app.js",
+  "scripts": {
+    "start": "python3 -m http.server 8087"
+  }
+}

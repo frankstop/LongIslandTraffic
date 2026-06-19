@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Long Island Traffic Predictor Map</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <!-- Leaflet Map CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  
+  <link rel="stylesheet" href="index.css">
+  
+  <!-- MathJax for scientific LaTeX equations -->
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <!-- Interactive Map Canvas -->
+  <div id="map"></div>
+
+  <!-- Main Grid App Container (Overlaid on Map) -->
+  <div class="app-overlay">
+    <!-- Header -->
+    <header class="app-header glass">
+      <div class="logo-area">
+        <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          <path d="M2 12h20"></path>
+        </svg>
+        <h1>Long Island <span class="subtitle">Traffic Predictor Map</span></h1>
+      </div>
+      
+      <!-- General Controllers -->
+      <div class="header-controls">
+        <div id="weather-alert-banner" class="alert-banner hidden">
+          <span class="alert-icon">⚠</span>
+          <span id="alert-text">NWS Storm Warning Active</span>
+        </div>
+        <button id="reset-map-btn" class="secondary-btn">Reset Incidents</button>
+      </div>
+    </header>
+
+    <!-- Sidebar Left: Global Variables -->
+    <section class="left-sidebar glass">
+      <div class="section-title">
+        <h3>Global BBN Inputs</h3>
+        <span class="meta-label">Melville Weather Station</span>
+      </div>
+      
+      <!-- Melville Weather Card -->
+      <div class="weather-card">
+        <div class="weather-temp-row">
+          <div class="weather-icon-placeholder" id="weather-icon">☀</div>
+          <div>
+            <h4 id="weather-temp">72°F</h4>
+            <p id="weather-desc">Clear / Cloudy</p>
+          </div>
+        </div>
+        <p class="weather-sync-time" id="weather-sync">Syncing weather...</p>
+        <button id="btn-fetch-weather" class="secondary-btn btn-small">Fetch Current Weather</button>
+      </div>
+
+      <!-- State Selectors (Click to force override global state) -->
+      <div class="variables-selectors">
+        <!-- Day Type -->
+        <div class="selector-group">
+          <label>Day Type (D)</label>
+          <div class="btn-group" id="btn-group-D">
+            <button class="selector-btn" data-var="D" data-val="Weekday">Weekday</button>
+            <button class="selector-btn" data-var="D" data-val="Weekend">Weekend</button>
+          </div>
+        </div>
+        
+        <!-- Time of Day -->
+        <div class="selector-group">
+          <label>Time of Day (T)</label>
+          <div class="btn-group" id="btn-group-T">
+            <button class="selector-btn" data-var="T" data-val="Morning Rush">Morning</button>
+            <button class="selector-btn" data-var="T" data-val="Midday">Midday</button>
+            <button class="selector-btn" data-var="T" data-val="Evening Rush">Evening</button>
+            <button class="selector-btn" data-var="T" data-val="Night">Night</button>
+          </div>
+        </div>
+        
+        <!-- Weather State -->
+        <div class="selector-group">
+          <label>Weather (W)</label>
+          <div class="btn-group" id="btn-group-W">
+            <button class="selector-btn" data-var="W" data-val="Clear/Cloudy">Clear</button>
+            <button class="selector-btn" data-var="W" data-val="Rainy/Stormy">Rainy</button>
+            <button class="selector-btn" data-var="W" data-val="Snowy/Foggy">Snowy</button>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Legend -->
+      <div class="map-legend">
+        <h4>Segment Congestion Code</h4>
+        <div class="legend-row">
+          <span class="legend-color green"></span>
+          <span>Low Traffic Congestion</span>
+        </div>
+        <div class="legend-row">
+          <span class="legend-color orange"></span>
+          <span>Medium Traffic Congestion</span>
+        </div>
+        <div class="legend-row">
+          <span class="legend-color red"></span>
+          <span>High Traffic Congestion</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sidebar Right: Segment Detail Inspector -->
+    <aside class="right-sidebar glass" id="segment-inspector">
+      <div id="inspector-empty-state">
+        <div class="empty-state">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          </svg>
+          <h4>Select Road Segment</h4>
+          <p>Click on any glowing corridor segment directly on the map to inspect its real-time BBN calculation and toggle local incidents.</p>
+        </div>
+      </div>
+      
+      <div id="inspector-content" class="hidden">
+        <div class="section-title">
+          <h3 id="segment-name">I-495 Expressway</h3>
+          <span class="meta-label" id="segment-corridor">Long Island Expressway</span>
+        </div>
+
+        <!-- Segment Info Card -->
+        <div class="info-card">
+          <div class="info-row">
+            <span class="label">Demand Profile:</span>
+            <span class="value" id="segment-demand-profile">High</span>
+          </div>
+          <div class="info-row">
+            <span class="label">Construction Rate:</span>
+            <span class="value" id="segment-construction-prob">6.0%</span>
+          </div>
+          <div class="info-row">
+            <span class="label">Accident Prior Rate:</span>
+            <span class="value" id="segment-accident-prob">3.2%</span>
+          </div>
+        </div>
+
+        <!-- Predictions (BBN Outputs) -->
+        <div class="card-section">
+          <h4>Congestion Level Probabilities</h4>
+          <div class="probability-distributions" id="segment-traffic-probabilities">
+            <!-- Rendered by app.js -->
+          </div>
+        </div>
+        
+        <div class="card-section">
+          <h4>Capacity & Incidents</h4>
+          <div class="probability-distributions" id="segment-capacity-probabilities">
+            <!-- Rendered by app.js -->
+          </div>
+        </div>
+
+        <!-- Incident Toggles (Local Evidence Setting) -->
+        <div class="card-section border-top">
+          <h4>Active Segment Incidents</h4>
+          <div class="incident-toggles">
+            <!-- Construction -->
+            <div class="toggle-row">
+              <div class="toggle-label">
+                <strong>Construction Zone</strong>
+                <p>Reduced capacity due to roadwork</p>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="toggle-construction">
+                <span class="slider round"></span>
+              </label>
+            </div>
+            
+            <!-- Accident -->
+            <div class="toggle-row">
+              <div class="toggle-label">
+                <strong>Traffic Accident</strong>
+                <p>Severe blockage due to crash event</p>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="toggle-accident">
+                <span class="slider round"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Bottom Hub: Explanation and Sandbox -->
+    <footer class="educational-hub glass">
+      <div class="tabs-header">
+        <button class="tab-btn active" data-tab="math">Live BBN Formula</button>
+        <button class="tab-btn" data-tab="sandbox">Explaining Away Sandbox</button>
+        <button class="tab-btn" data-tab="info">Long Island Model Info</button>
+      </div>
+
+      <div class="tabs-content">
+        <!-- Math Tab -->
+        <div class="tab-pane active" id="tab-math">
+          <div class="math-split">
+            <div class="math-formula">
+              <h4>Active Segment Joint Probability Factoring</h4>
+              <div class="latex-equation">
+                \[P(D, T, W, C, A, BD, RC, TC) = P(D) P(T) P(W) P(C|D) P(A|T,W) P(BD|D,T) P(RC|C,A) P(TC|BD,RC,W)\]
+              </div>
+              <p>For the selected segment, local parameters for <em>Base Demand</em> are adjusted depending on the segment's commute intensity (High vs Low demand profiles).</p>
+            </div>
+            <div class="math-live" id="math-live-output">
+              <div class="empty-calc">Select a segment on the map to view live equations.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sandbox Tab -->
+        <div class="tab-pane" id="tab-sandbox">
+          <div class="sandbox-layout">
+            <div class="sandbox-instructions">
+              <h4>Bayesian 'Explaining Away' on the Map</h4>
+              <p>Bayesian networks update probabilities symmetrically. You can see this visually on the map:</p>
+              <ol>
+                <li>Toggle an **Accident** on the LIE Nassau segment (it turns red).</li>
+                <li>Observe how the BBN calculates Accident probability as **100%** because it is locked as evidence.</li>
+                <li>Now, reset. Toggle the **Traffic Congestion** output state to **High** (diagnostic inference). Note how the calculated probability of an Accident and Construction both rise.</li>
+                <li>Now, toggle **Construction = Yes**. Note how the calculated probability of an Accident **drops**! The construction "explains away" the congestion, making a crash less probable mathematically.</li>
+              </ol>
+              <div class="sandbox-btns">
+                <button id="btn-step1" class="scenario-btn">1. Observe Congestion = High</button>
+                <button id="btn-step2" class="scenario-btn" disabled>2. Observe Construction = Yes</button>
+              </div>
+            </div>
+            <div class="sandbox-console">
+              <h4>Playground Console</h4>
+              <div id="sandbox-log" class="console-output">
+                <div class="console-line system">Ready. Select a segment and try sandbox scenario triggers.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Model Info Tab -->
+        <div class="tab-pane" id="tab-info">
+          <div class="info-grid">
+            <div class="info-panel">
+              <h5>Day & Time Commute Factor</h5>
+              <p>During weekday morning rush hours (06:00-10:00), the Nassau Expressway segments (closest to NYC) have a baseline demand prior probability of <strong>94% High Demand</strong>. In contrast, Eastern Suffolk has only <strong>12% High Demand</strong>, accurately modeling NYC-centric commuting profiles.</p>
+            </div>
+            <div class="info-panel">
+              <h5>NWS Weather Integration</h5>
+              <p>Tapping "Fetch Weather" queries Open-Meteo for Melville coordinates. The app maps precipitation and temperature to weather states. It also checks active NWS Alerts for Long Island counties to automatically activate storm evidence.</p>
+            </div>
+            <div class="info-panel">
+              <h5>OSRM Routing Layout</h5>
+              <p>Highways are loaded dynamically from OpenStreetMap's server (OSRM). Clickable vector lines are drawn directly along actual highways, making this a functional, geographical dashboard.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Leaflet Map JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  
+  <!-- Main App JS module -->
+  <script type="module" src="app.js"></script>
+</body>
+</html>
